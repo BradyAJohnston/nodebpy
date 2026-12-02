@@ -346,7 +346,7 @@ class PropertyInfo:
             and bool(self.enum_all)
             and {item.identifier for item in self.enum_items} != set(self.enum_all)
         )
-        ignore = "  # ty: ignore[invalid-return-type]" if needs_ignore else ""
+        ignore = "  # ty: ignore[invalid-explicit-return]" if needs_ignore else ""
         setter_ignore = "  # ty: ignore[invalid-assignment]" if dynamic_enum else ""
         # enum setters suggest the closest options when Blender rejects a value
         setter = (

@@ -323,7 +323,7 @@ def test_round_trip_executes():
     ns: dict = {}
     exec(code, ns)
 
-    new_tree: TreeBuilder = ns.get("tree")  # type: ignore[assignment]
+    new_tree: TreeBuilder = ns.get("tree")
     assert new_tree is not None
     assert len(new_tree.tree.nodes) == original_node_count
 

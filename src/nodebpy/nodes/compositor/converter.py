@@ -766,7 +766,7 @@ class Compare[T](BaseNode):
     ) -> Literal[
         "LESS_THAN", "LESS_EQUAL", "GREATER_THAN", "GREATER_EQUAL", "EQUAL", "NOT_EQUAL"
     ]:
-        return self.node.operation  # ty: ignore[invalid-return-type]
+        return self.node.operation  # ty: ignore[invalid-explicit-return]
 
     @operation.setter
     def operation(
@@ -786,7 +786,7 @@ class Compare[T](BaseNode):
     def data_type(
         self,
     ) -> Literal["FLOAT", "INT", "VECTOR", "RGBA", "STRING", "OBJECT", "FONT"]:
-        return self.node.data_type  # ty: ignore[invalid-return-type]
+        return self.node.data_type  # ty: ignore[invalid-explicit-return]
 
     @data_type.setter
     def data_type(
@@ -1422,7 +1422,7 @@ class GetBundleItem[T](BaseNode):
         "FONT",
         "INT_VECTOR",
     ]:
-        return self.node.socket_type  # ty: ignore[invalid-return-type]
+        return self.node.socket_type  # ty: ignore[invalid-explicit-return]
 
     @socket_type.setter
     def socket_type(
@@ -1674,7 +1674,7 @@ class ImplicitConversion[T](BaseNode):
         "FONT",
         "INT_VECTOR",
     ]:
-        return self.node.data_type  # ty: ignore[invalid-return-type]
+        return self.node.data_type  # ty: ignore[invalid-explicit-return]
 
     @data_type.setter
     def data_type(
@@ -2773,7 +2773,7 @@ class StoreBundleItem[T](BaseNode):
         "FONT",
         "INT_VECTOR",
     ]:
-        return self.node.socket_type  # ty: ignore[invalid-return-type]
+        return self.node.socket_type  # ty: ignore[invalid-explicit-return]
 
     @socket_type.setter
     def socket_type(
@@ -3009,7 +3009,7 @@ class Switch[T](_SwitchMixin, BaseNode):
         "FONT",
         "INT_VECTOR",
     ]:
-        return self.node.input_type  # ty: ignore[invalid-return-type]
+        return self.node.input_type  # ty: ignore[invalid-explicit-return]
 
     @input_type.setter
     def input_type(

@@ -401,9 +401,9 @@ def _output_socket_type(value: Any) -> SOCKET_TYPES | None:
     Python values (ints, floats, tuples) that carry no socket type.
     """
     if isinstance(value, NodeSocket):
-        return value.type  # type: ignore[return-value]
+        return value.type
     if isinstance(value, (_SocketLike, _NodeLike)):
-        return value._default_output_socket.type  # type: ignore[return-value]
+        return value._default_output_socket.type
     return None
 
 

@@ -260,7 +260,7 @@ class ImplicitConversion[T](BaseNode):
         "BUNDLE",
         "CLOSURE",
     ]:
-        return self.node.data_type  # ty: ignore[invalid-return-type]
+        return self.node.data_type  # ty: ignore[invalid-explicit-return]
 
     @data_type.setter
     def data_type(
@@ -556,7 +556,7 @@ class IndexSwitch[T](BaseNode):
         "BUNDLE",
         "CLOSURE",
     ]:
-        return self.node.data_type  # ty: ignore[invalid-return-type]
+        return self.node.data_type  # ty: ignore[invalid-explicit-return]
 
     @data_type.setter
     def data_type(
@@ -874,7 +874,7 @@ class Mix(BaseNode):
 
     @property
     def data_type(self) -> Literal["FLOAT", "VECTOR", "RGBA"]:
-        return self.node.data_type  # ty: ignore[invalid-return-type]
+        return self.node.data_type  # ty: ignore[invalid-explicit-return]
 
     @data_type.setter
     def data_type(self, value: Literal["FLOAT", "VECTOR", "RGBA"]) -> None:
@@ -1301,7 +1301,7 @@ class Switch[T](_SwitchMixin, BaseNode):
         "BUNDLE",
         "CLOSURE",
     ]:
-        return self.node.input_type  # ty: ignore[invalid-return-type]
+        return self.node.input_type  # ty: ignore[invalid-explicit-return]
 
     @input_type.setter
     def input_type(

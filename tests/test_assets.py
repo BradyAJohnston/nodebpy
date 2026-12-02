@@ -380,7 +380,7 @@ def test_generate_empty_library_writes_empty_all(tmp_path):
 
 def test_library_source_rejects_unknown_type():
     with pytest.raises(TypeError):
-        _codegen._library_source(object())  # type: ignore[arg-type]
+        _codegen._library_source(object())
 
 
 def test_class_name_helper():

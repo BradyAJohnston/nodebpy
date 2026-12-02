@@ -99,7 +99,7 @@ def _chain_after(text: str, pos: int) -> str:
             i = _balanced(text, i, c, {"(": ")", "[": "]", "{": "}"}[c])
             continue
         if c == '"':
-            i = _STRING_RE.match(text, i).end()  # type: ignore[union-attr]
+            i = _STRING_RE.match(text, i).end()  # ty: ignore[missing-union-attribute]
             continue
         i += 1
     return text[pos:]

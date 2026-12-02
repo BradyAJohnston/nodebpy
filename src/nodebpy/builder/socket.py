@@ -301,7 +301,7 @@ class BaseSocket:
 
     @property
     def type(self) -> SOCKET_TYPES:
-        return self.socket.type  # type: ignore
+        return self.socket.type  # ty: ignore[invalid-explicit-return]
 
     @property
     def _socket_dtype(self) -> str:
@@ -1097,111 +1097,111 @@ class _VectorMixin[
     @property
     def x(self) -> FloatResult:
         if self.socket.is_output:
-            return self._separate().o.x  # ty: ignore[invalid-return-type]
+            return self._separate().o.x  # ty: ignore[invalid-explicit-return]
         else:
-            return self._combine().i.x  # ty: ignore[invalid-return-type]
+            return self._combine().i.x  # ty: ignore[invalid-explicit-return]
 
     @property
     def y(self) -> FloatResult:
         if self.socket.is_output:
-            return self._separate().o.y  # ty: ignore[invalid-return-type]
+            return self._separate().o.y  # ty: ignore[invalid-explicit-return]
         else:
-            return self._combine().i.y  # ty: ignore[invalid-return-type]
+            return self._combine().i.y  # ty: ignore[invalid-explicit-return]
 
     @property
     def z(self) -> FloatResult:
         if self.socket.is_output:
-            return self._separate().o.z  # ty: ignore[invalid-return-type]
+            return self._separate().o.z  # ty: ignore[invalid-explicit-return]
         else:
-            return self._combine().i.z  # ty: ignore[invalid-return-type]
+            return self._combine().i.z  # ty: ignore[invalid-explicit-return]
 
     def dot(self, vector: InputVector = (0.0, 0.0, 1.0)) -> FloatResult:
         """Dot product with another vector and return the result as a `FloatSocket`."""
         self._assert_output("dot")
-        return self._vmath.dot_product(self.socket, vector).o.value  # ty: ignore[invalid-return-type]
+        return self._vmath.dot_product(self.socket, vector).o.value  # ty: ignore[invalid-explicit-return]
 
     def scale(self, scale: InputFloat) -> VectorResult:
         """Scale this vector by a scalar value and return VectorSocket"""
         self._assert_output("scale")
-        return self._vmath.scale(self.socket, scale).o.vector  # ty: ignore[invalid-return-type]
+        return self._vmath.scale(self.socket, scale).o.vector  # ty: ignore[invalid-explicit-return]
 
     def mul_add(self, multiplier: InputVector, addend: InputVector) -> VectorResult:
         """Multiply by *multiplier* and then add *addend*, per component. A float broadcasts to all components."""
         self._assert_output("mul_add")
-        return self._vmath.multiply_add(self.socket, multiplier, addend).o.vector  # ty: ignore[invalid-return-type]
+        return self._vmath.multiply_add(self.socket, multiplier, addend).o.vector  # ty: ignore[invalid-explicit-return]
 
     def min(self, value: InputVector) -> VectorResult:
         """Per-component minimum of this vector and *value*."""
         self._assert_output("min")
-        return self._vmath.minimum(self.socket, value).o.vector  # ty: ignore[invalid-return-type]
+        return self._vmath.minimum(self.socket, value).o.vector  # ty: ignore[invalid-explicit-return]
 
     def max(self, value: InputVector) -> VectorResult:
         """Per-component maximum of this vector and *value*."""
         self._assert_output("max")
-        return self._vmath.maximum(self.socket, value).o.vector  # ty: ignore[invalid-return-type]
+        return self._vmath.maximum(self.socket, value).o.vector  # ty: ignore[invalid-explicit-return]
 
     def floor(self) -> VectorResult:
         """Round each component down to the nearest integer."""
         self._assert_output("floor")
-        return self._vmath.floor(self.socket).o.vector  # ty: ignore[invalid-return-type]
+        return self._vmath.floor(self.socket).o.vector  # ty: ignore[invalid-explicit-return]
 
     def ceil(self) -> VectorResult:
         """Round each component up to the nearest integer."""
         self._assert_output("ceil")
-        return self._vmath.ceil(self.socket).o.vector  # ty: ignore[invalid-return-type]
+        return self._vmath.ceil(self.socket).o.vector  # ty: ignore[invalid-explicit-return]
 
     def round(self) -> VectorResult:
         """Round each component to the nearest integer."""
         self._assert_output("round")
-        return self._vmath.round(self.socket).o.vector  # ty: ignore[invalid-return-type]
+        return self._vmath.round(self.socket).o.vector  # ty: ignore[invalid-explicit-return]
 
     def fraction(self) -> VectorResult:
         """The fractional part of each component."""
         self._assert_output("fraction")
-        return self._vmath.fraction(self.socket).o.vector  # ty: ignore[invalid-return-type]
+        return self._vmath.fraction(self.socket).o.vector  # ty: ignore[invalid-explicit-return]
 
     def sign(self) -> VectorResult:
         """The sign of each component, either `-1`, `0` or `1`."""
         self._assert_output("sign")
-        return self._vmath.sign(self.socket).o.vector  # ty: ignore[invalid-return-type]
+        return self._vmath.sign(self.socket).o.vector  # ty: ignore[invalid-explicit-return]
 
     def snap(self, increment: InputVector) -> VectorResult:
         """Round each component down to a multiple of *increment*."""
         self._assert_output("snap")
-        return self._vmath.snap(self.socket, increment).o.vector  # ty: ignore[invalid-return-type]
+        return self._vmath.snap(self.socket, increment).o.vector  # ty: ignore[invalid-explicit-return]
 
     def wrap(self, min: InputVector, max: InputVector) -> VectorResult:
         """Wrap each component into the *[min, max]* range, repeating cyclically."""
         self._assert_output("wrap")
         # the node's second input is Max and its third Min
-        return self._vmath.wrap(self.socket, vector_001=max, vector_002=min).o.vector  # ty: ignore[invalid-return-type]
+        return self._vmath.wrap(self.socket, vector_001=max, vector_002=min).o.vector  # ty: ignore[invalid-explicit-return]
 
     def sin(self) -> VectorResult:
         """The sine of each component."""
         self._assert_output("sin")
-        return self._vmath.sine(self.socket).o.vector  # ty: ignore[invalid-return-type]
+        return self._vmath.sine(self.socket).o.vector  # ty: ignore[invalid-explicit-return]
 
     def cos(self) -> VectorResult:
         """The cosine of each component."""
         self._assert_output("cos")
-        return self._vmath.cosine(self.socket).o.vector  # ty: ignore[invalid-return-type]
+        return self._vmath.cosine(self.socket).o.vector  # ty: ignore[invalid-explicit-return]
 
     def tan(self) -> VectorResult:
         """The tangent of each component."""
         self._assert_output("tan")
-        return self._vmath.tangent(self.socket).o.vector  # ty: ignore[invalid-return-type]
+        return self._vmath.tangent(self.socket).o.vector  # ty: ignore[invalid-explicit-return]
 
     def faceforward(
         self, incident: InputVector, reference: InputVector
     ) -> VectorResult:
         """This vector if *incident* points against *reference*, otherwise its negation."""
         self._assert_output("faceforward")
-        return self._vmath.faceforward(self.socket, incident, reference).o.vector  # ty: ignore[invalid-return-type]
+        return self._vmath.faceforward(self.socket, incident, reference).o.vector  # ty: ignore[invalid-explicit-return]
 
     def refract(self, normal: InputVector, ior: InputFloat) -> VectorResult:
         """Refract this incident vector through a surface with *normal* and index of refraction *ior*."""
         self._assert_output("refract")
-        return self._vmath.refract(self.socket, normal, ior).o.vector  # ty: ignore[invalid-return-type]
+        return self._vmath.refract(self.socket, normal, ior).o.vector  # ty: ignore[invalid-explicit-return]
 
     def to_spherical(self) -> ResultSpherical[FloatResult]:
         """Convert to spherical coordinates `(r, phi, theta)`."""
@@ -1209,7 +1209,7 @@ class _VectorMixin[
         from ..nodes.geometry import SeparateSpherical
 
         node = SeparateSpherical(self.socket)
-        return ResultSpherical(node.o.r, node.o.phi, node.o.theta)  # ty: ignore[invalid-return-type]
+        return ResultSpherical(node.o.r, node.o.phi, node.o.theta)  # ty: ignore[invalid-explicit-return]
 
     def to_cylindrical(self) -> ResultCylindrical[FloatResult]:
         """Convert to cylindrical coordinates `(r, phi, z)`."""
@@ -1217,51 +1217,51 @@ class _VectorMixin[
         from ..nodes.geometry import SeparateCylindrical
 
         node = SeparateCylindrical(self.socket)
-        return ResultCylindrical(node.o.r, node.o.phi, node.o.z)  # ty: ignore[invalid-return-type]
+        return ResultCylindrical(node.o.r, node.o.phi, node.o.z)  # ty: ignore[invalid-explicit-return]
 
     def project_point(self, matrix: InputMatrix) -> VectorResult:
         """Project this point by *matrix*, dividing by the resulting w component."""
         self._assert_output("project_point")
         from ..nodes.geometry import ProjectPoint
 
-        return ProjectPoint(self.socket, matrix).o.vector  # ty: ignore[invalid-return-type]
+        return ProjectPoint(self.socket, matrix).o.vector  # ty: ignore[invalid-explicit-return]
 
     def euler_to_rotation(self) -> RotationResult:
         """Read this vector as XYZ Euler angles and convert it to a rotation."""
         self._assert_output("euler_to_rotation")
         from ..nodes.geometry import EulerToRotation
 
-        return EulerToRotation(self.socket).o.rotation  # ty: ignore[invalid-return-type]
+        return EulerToRotation(self.socket).o.rotation  # ty: ignore[invalid-explicit-return]
 
     def length(self) -> FloatResult:
         """Get the length of this vector as a `FloatSocket`"""
         self._assert_output("length")
-        return self._vmath.length(self.socket).o.value  # ty: ignore[invalid-return-type]
+        return self._vmath.length(self.socket).o.value  # ty: ignore[invalid-explicit-return]
 
     def normalize(self) -> VectorResult:
         """Normalize this vector, making its length 1.0."""
         self._assert_output("normalize")
-        return self._vmath.normalize(self.socket).o.vector  # ty: ignore[invalid-return-type]
+        return self._vmath.normalize(self.socket).o.vector  # ty: ignore[invalid-explicit-return]
 
     def cross(self, other: InputVector = (0.0, 0.0, 1.0)) -> VectorResult:
         """Cross product of this vector with *other*. Returns a vector perpendicular to both."""
         self._assert_output("cross")
-        return self._vmath.cross_product(self.socket, other).o.vector  # ty: ignore[invalid-return-type]
+        return self._vmath.cross_product(self.socket, other).o.vector  # ty: ignore[invalid-explicit-return]
 
     def distance(self, other: InputVector = (0.0, 0.0, 0.0)) -> FloatResult:
         """Euclidean distance between this vector and *other*, as a `FloatSocket`."""
         self._assert_output("distance")
-        return self._vmath.distance(self.socket, other).o.value  # ty: ignore[invalid-return-type]
+        return self._vmath.distance(self.socket, other).o.value  # ty: ignore[invalid-explicit-return]
 
     def project(self, other: InputVector = (0.0, 0.0, 0.0)) -> VectorResult:
         """Project this vector onto *other*, as a `VectorSocket`."""
         self._assert_output("project")
-        return self._vmath.project(self.socket, other).o.vector  # ty: ignore[invalid-return-type]
+        return self._vmath.project(self.socket, other).o.vector  # ty: ignore[invalid-explicit-return]
 
     def reflect(self, normal: InputVector = (0.0, 0.0, 1.0)) -> VectorResult:
         """Reflect this vector around *normal*, as a `VectorSocket`."""
         self._assert_output("reflect")
-        return self._vmath.reflect(self.socket, normal).o.vector  # ty: ignore[invalid-return-type]
+        return self._vmath.reflect(self.socket, normal).o.vector  # ty: ignore[invalid-explicit-return]
 
     def map_range(
         self,
@@ -1286,7 +1286,7 @@ class _VectorMixin[
         if interpolation_type == "STEPPED":
             kwargs = {"Steps_FLOAT3": steps}
             node._establish_links(**kwargs)
-        return node.o.vector  # ty: ignore[invalid-return-type]\
+        return node.o.vector  # ty: ignore[invalid-explicit-return]\
 
     def align_rotation(
         self,
@@ -1305,7 +1305,7 @@ class _VectorMixin[
             vector=self.socket,
             axis=axis,
             pivot_axis=pivot_axis,
-        ).o.rotation  # ty: ignore[invalid-return-type]
+        ).o.rotation  # ty: ignore[invalid-explicit-return]
 
     def rotate(
         self,
@@ -1315,7 +1315,7 @@ class _VectorMixin[
         self._assert_output("rotate")
         from ..nodes.geometry import RotateVector
 
-        return RotateVector(self.socket, rotation).o.vector  # ty: ignore[invalid-return-type]
+        return RotateVector(self.socket, rotation).o.vector  # ty: ignore[invalid-explicit-return]
 
     def transform(self, matrix: InputMatrix) -> VectorResult:
         """Transform this vector as a point by the given matrix.
@@ -1326,7 +1326,7 @@ class _VectorMixin[
         self._assert_output("transform")
         from ..nodes.geometry import TransformPoint
 
-        return TransformPoint(self.socket, matrix).o.vector  # ty: ignore[invalid-return-type]
+        return TransformPoint(self.socket, matrix).o.vector  # ty: ignore[invalid-explicit-return]
 
     def transform_direction(self, matrix: InputMatrix) -> VectorResult:
         """Transform this vector as a direction by the given matrix.
@@ -1338,7 +1338,7 @@ class _VectorMixin[
         self._assert_output("transform_direction")
         from ..nodes.geometry import TransformDirection
 
-        return TransformDirection(self.socket, matrix).o.direction  # ty: ignore[invalid-return-type]
+        return TransformDirection(self.socket, matrix).o.direction  # ty: ignore[invalid-explicit-return]
 
     def __matmul__(self, other: InputVector) -> FloatResult:
         "Dot product with another vector, as numpy's ``a @ b`` for 1-D arrays."
@@ -1370,7 +1370,7 @@ class _VectorMixin[
             other_type is None and isinstance(other, Sized) and len(other) == 3
         ):
             return self.dot(other)
-        return TransformPoint(self.socket, other).o.vector  # ty: ignore[invalid-argument-type, invalid-return-type]
+        return TransformPoint(self.socket, other).o.vector  # ty: ignore[invalid-argument-type, invalid-explicit-return]
 
     @overload
     def __getitem__(self, key: slice) -> list[FloatResult]: ...
@@ -1379,11 +1379,11 @@ class _VectorMixin[
     def __getitem__(self, key: int | slice) -> FloatResult | list[FloatResult]:
         if self.socket.is_output:
             node = self._separate()
-            return [node.o.x, node.o.y, node.o.z][key]  # ty: ignore[invalid-return-type]
+            return [node.o.x, node.o.y, node.o.z][key]  # ty: ignore[invalid-explicit-return]
 
         else:
             node = self._combine()
-            return [node.i.x, node.i.y, node.i.z][key]  # ty: ignore[invalid-return-type]
+            return [node.i.x, node.i.y, node.i.z][key]  # ty: ignore[invalid-explicit-return]
 
     def __iter__(self) -> Iterator[FloatResult]:
         if self.socket.is_output:
@@ -1401,15 +1401,15 @@ class _VectorMixin[
         return 3
 
     def _dispatch_unary(self, operation: str) -> VectorResult:
-        return _dispatch_vector_unary(self.socket, operation)  # ty: ignore[invalid-return-type]
+        return _dispatch_vector_unary(self.socket, operation)  # ty: ignore[invalid-explicit-return]
 
     def _dispatch_math(
         self, other: Any, operation: str, reverse: bool = False
     ) -> VectorResult:
-        return _dispatch_vector_math(self.socket, other, operation, reverse)  # ty: ignore[invalid-return-type]
+        return _dispatch_vector_math(self.socket, other, operation, reverse)  # ty: ignore[invalid-explicit-return]
 
     def _dispatch_floordiv(self, other: Any, reverse: bool = False) -> VectorResult:
-        return _dispatch_vector_floordiv(self.socket, other, reverse)  # ty: ignore[invalid-return-type]
+        return _dispatch_vector_floordiv(self.socket, other, reverse)  # ty: ignore[invalid-explicit-return]
 
     def _dispatch_compare(
         self, other: Any, operation: str
@@ -1761,25 +1761,25 @@ class _BooleanMixin(BaseSocket):
         self._assert_output("|")
         from ..nodes.geometry.converter import BooleanMath
 
-        return BooleanMath.l_or(self.socket, other).o.boolean  # ty: ignore[invalid-return-type]
+        return BooleanMath.l_or(self.socket, other).o.boolean  # ty: ignore[invalid-explicit-return]
 
     def __and__(self, other: Any) -> Self:
         self._assert_output("&")
         from ..nodes.geometry.converter import BooleanMath
 
-        return BooleanMath.l_and(self.socket, other).o.boolean  # ty: ignore[invalid-return-type]
+        return BooleanMath.l_and(self.socket, other).o.boolean  # ty: ignore[invalid-explicit-return]
 
     def __xor__(self, other: Any) -> Self:
         self._assert_output("^")
         from ..nodes.geometry.converter import BooleanMath
 
-        return BooleanMath.not_equal(self.socket, other).o.boolean  # ty: ignore[invalid-return-type]
+        return BooleanMath.not_equal(self.socket, other).o.boolean  # ty: ignore[invalid-explicit-return]
 
     def __invert__(self) -> Self:
         self._assert_output("~")
         from ..nodes.geometry.converter import BooleanMath
 
-        return BooleanMath.l_not(self.socket).o.boolean  # ty: ignore[invalid-return-type]
+        return BooleanMath.l_not(self.socket).o.boolean  # ty: ignore[invalid-explicit-return]
 
     @property
     def switch(self) -> _BooleanSwitchSocketFactory:
@@ -1801,7 +1801,7 @@ class _RotationMixin[
         self._assert_output("invert")
         from ..nodes.geometry import InvertRotation
 
-        return InvertRotation._find_or_create_linked(self.socket).o.rotation  # ty: ignore[invalid-return-type]
+        return InvertRotation._find_or_create_linked(self.socket).o.rotation  # ty: ignore[invalid-explicit-return]
 
     def rotate(
         self,
@@ -1819,7 +1819,7 @@ class _RotationMixin[
 
         return RotateRotation(
             self.socket, rotation, rotation_space=rotation_space
-        ).o.rotation  # ty: ignore[invalid-return-type]
+        ).o.rotation  # ty: ignore[invalid-explicit-return]
 
     @overload
     def __matmul__(self, other: VectorSocket) -> VectorResult: ...
@@ -1831,7 +1831,7 @@ class _RotationMixin[
         if _output_socket_type(other) == "VECTOR":
             from ..nodes.geometry import RotateVector
 
-            return RotateVector(other, self.socket).o.vector  # ty: ignore[invalid-return-type]
+            return RotateVector(other, self.socket).o.vector  # ty: ignore[invalid-explicit-return]
         return self.rotate(other, rotation_space="LOCAL")
 
     def to_euler(self) -> VectorResult:
@@ -1839,7 +1839,7 @@ class _RotationMixin[
         self._assert_output("to_euler")
         from ..nodes.geometry.converter import RotationToEuler
 
-        return RotationToEuler._find_or_create_linked(self.socket).o.euler  # ty: ignore[invalid-return-type]
+        return RotationToEuler._find_or_create_linked(self.socket).o.euler  # ty: ignore[invalid-explicit-return]
 
     def to_quaternion(self) -> ResultQuaternionComponents[FloatResult]:
         "Decompose the rotation into quaternion components `(w, x, y, z)`."
@@ -1847,7 +1847,7 @@ class _RotationMixin[
         from ..nodes.geometry import RotationToQuaternion
 
         o = RotationToQuaternion._find_or_create_linked(self.socket).o
-        return ResultQuaternionComponents(o.w, o.x, o.y, o.z)  # ty: ignore[invalid-return-type]
+        return ResultQuaternionComponents(o.w, o.x, o.y, o.z)  # ty: ignore[invalid-explicit-return]
 
     def to_axis_angle(self) -> ResultAxisAngle[FloatResult, VectorResult]:
         "Decompose the rotation into axis-angle components `(axis, angle)`."
@@ -1855,7 +1855,7 @@ class _RotationMixin[
         from ..nodes.geometry import RotationToAxisAngle
 
         o = RotationToAxisAngle(self.socket).o
-        return ResultAxisAngle(o.axis, o.angle)  # ty: ignore[invalid-return-type]
+        return ResultAxisAngle(o.axis, o.angle)  # ty: ignore[invalid-explicit-return]
 
     def align_to_vector(
         self,
@@ -1875,7 +1875,7 @@ class _RotationMixin[
             vector=vector,
             axis=axis,
             pivot_axis=pivot_axis,
-        ).o.rotation  # ty: ignore[invalid-return-type]
+        ).o.rotation  # ty: ignore[invalid-explicit-return]
 
 
 class _FloatMixDataTypeFactory:
@@ -1949,39 +1949,39 @@ class _FloatMixin[IntegerResult: (IntegerSocket, IntegerSocketGrid, IntegerSocke
         node.interpolation_type = interpolation_type
         if interpolation_type == "STEPPED":
             node._establish_links(steps=steps)
-        return node.o.result  # ty: ignore[invalid-return-type]
+        return node.o.result  # ty: ignore[invalid-explicit-return]
 
     def clamp(self, min: InputFloat = 0.0, max: InputFloat = 1.0) -> Self:
         """Clamp the value to *[min, max]*. Defaults to the unit interval ``[0, 1]``."""
         self._assert_output("clamp")
         from ..nodes.geometry import Clamp
 
-        return Clamp.min_max(self.socket, min, max).o.result  # ty: ignore[invalid-return-type]
+        return Clamp.min_max(self.socket, min, max).o.result  # ty: ignore[invalid-explicit-return]
 
     def min(self, value: InputFloat) -> Self:
         """Create Math with operation 'Minimum'. The minimum from self and value"""
         self._assert_output("min")
-        return self._math.minimum(self.socket, value).o.value  # ty: ignore[invalid-return-type]
+        return self._math.minimum(self.socket, value).o.value  # ty: ignore[invalid-explicit-return]
 
     def max(self, value: InputFloat) -> Self:
         """Create Math with operation 'Maximum'. The maximum from self and value"""
         self._assert_output("max")
-        return self._math.maximum(self.socket, value).o.value  # ty: ignore[invalid-return-type]
+        return self._math.maximum(self.socket, value).o.value  # ty: ignore[invalid-explicit-return]
 
     def smooth_min(self, value: InputFloat, distance: InputFloat) -> Self:
         """The minimum of self and *value*, blended smoothly over *distance*."""
         self._assert_output("smooth_min")
-        return self._math.smooth_minimum(self.socket, value, distance).o.value  # ty: ignore[invalid-return-type]
+        return self._math.smooth_minimum(self.socket, value, distance).o.value  # ty: ignore[invalid-explicit-return]
 
     def smooth_max(self, value: InputFloat, distance: InputFloat) -> Self:
         """The maximum of self and *value*, blended smoothly over *distance*."""
         self._assert_output("smooth_max")
-        return self._math.smooth_maximum(self.socket, value, distance).o.value  # ty: ignore[invalid-return-type]
+        return self._math.smooth_maximum(self.socket, value, distance).o.value  # ty: ignore[invalid-explicit-return]
 
     def inverse_sqrt(self) -> Self:
         """Return `1 / sqrt(self)`."""
         self._assert_output("inverse_sqrt")
-        return self._math.inverse_square_root(self.socket).o.value  # ty: ignore[invalid-return-type]
+        return self._math.inverse_square_root(self.socket).o.value  # ty: ignore[invalid-explicit-return]
 
     def is_close(
         self, other: InputFloat, epsilon: InputFloat = 0.0001
@@ -1995,150 +1995,150 @@ class _FloatMixin[IntegerResult: (IntegerSocket, IntegerSocketGrid, IntegerSocke
     def sin(self) -> Self:
         "Create a Math node with operation 'Sine'. The sine of self"
         self._assert_output("sin")
-        return self._math.sine(self.socket).o.value  # ty: ignore[invalid-return-type]
+        return self._math.sine(self.socket).o.value  # ty: ignore[invalid-explicit-return]
 
     def cos(self) -> Self:
         "Create a Math node with operation 'Cosine'. The cosine of self"
         self._assert_output("cos")
-        return self._math.cosine(self.socket).o.value  # ty: ignore[invalid-return-type]
+        return self._math.cosine(self.socket).o.value  # ty: ignore[invalid-explicit-return]
 
     def tan(self) -> Self:
         "Create a Math node with operation 'Tangent'. The tangent of self"
         self._assert_output("tan")
-        return self._math.tangent(self.socket).o.value  # ty: ignore[invalid-return-type]
+        return self._math.tangent(self.socket).o.value  # ty: ignore[invalid-explicit-return]
 
     def asin(self) -> Self:
         "Create a Math node with operation 'ArcSine'. The arcsine of self"
         self._assert_output("asin")
-        return self._math.arcsine(self.socket).o.value  # ty: ignore[invalid-return-type]
+        return self._math.arcsine(self.socket).o.value  # ty: ignore[invalid-explicit-return]
 
     def acos(self) -> Self:
         "Create a Math node with operation 'ArcCosine'. The arccosine of self"
         self._assert_output("acos")
-        return self._math.arccosine(self.socket).o.value  # ty: ignore[invalid-return-type]
+        return self._math.arccosine(self.socket).o.value  # ty: ignore[invalid-explicit-return]
 
     def atan(self) -> Self:
         "Create a Math node with operation 'ArcTangent'. The arctangent of self"
         self._assert_output("atan")
-        return self._math.arctangent(self.socket).o.value  # ty: ignore[invalid-return-type]
+        return self._math.arctangent(self.socket).o.value  # ty: ignore[invalid-explicit-return]
 
     def sinh(self) -> Self:
         "Create a Math node with operation 'Hyperbolic Sine'. The hyperbolic sine of self"
         self._assert_output("sinh")
-        return self._math.hyperbolic_sine(self.socket).o.value  # ty: ignore[invalid-return-type]
+        return self._math.hyperbolic_sine(self.socket).o.value  # ty: ignore[invalid-explicit-return]
 
     def cosh(self) -> Self:
         "Create a Math node with operation 'Hyperbolic Cosine'. The hyperbolic cosine of self"
         self._assert_output("cosh")
-        return self._math.hyperbolic_cosine(self.socket).o.value  # ty: ignore[invalid-return-type]
+        return self._math.hyperbolic_cosine(self.socket).o.value  # ty: ignore[invalid-explicit-return]
 
     def tanh(self) -> Self:
         "Create a Math node with operation 'Hyperbolic Tangent'. The hyperbolic tangent of self"
         self._assert_output("tanh")
-        return self._math.hyperbolic_tangent(self.socket).o.value  # ty: ignore[invalid-return-type]
+        return self._math.hyperbolic_tangent(self.socket).o.value  # ty: ignore[invalid-explicit-return]
 
     def exp(self) -> Self:
         "Create a Math node with operation 'Exponent'. The exponent of self"
         self._assert_output("exp")
-        return self._math.exponent(self.socket).o.value  # ty: ignore[invalid-return-type]
+        return self._math.exponent(self.socket).o.value  # ty: ignore[invalid-explicit-return]
 
     def snap(self, increment: InputFloat = 0.5) -> Self:
         "Create a Math node with operation 'Snap'. The snap of self"
         self._assert_output("snap")
-        return self._math.snap(self.socket, increment).o.value  # ty: ignore[invalid-return-type]
+        return self._math.snap(self.socket, increment).o.value  # ty: ignore[invalid-explicit-return]
 
     def atan2(self, value: InputFloat = 0.5) -> Self:
         "Create a Math node with operation 'ArcTan2'. The arctangent of self"
         self._assert_output("atan2")
-        return self._math.arctan2(self.socket, value).o.value  # ty: ignore[invalid-return-type]
+        return self._math.arctan2(self.socket, value).o.value  # ty: ignore[invalid-explicit-return]
 
     def sqrt(self) -> Self:
         """Return the square root of this value."""
         self._assert_output("sqrt")
-        return self._math.square_root(self.socket).o.value  # ty: ignore[invalid-return-type]
+        return self._math.square_root(self.socket).o.value  # ty: ignore[invalid-explicit-return]
 
     def power(self, exponent: InputFloat = 2.0) -> Self:
         """Raise this value to *exponent*."""
         self._assert_output("power")
-        return self._math.power(self.socket, exponent).o.value  # ty: ignore[invalid-return-type]
+        return self._math.power(self.socket, exponent).o.value  # ty: ignore[invalid-explicit-return]
 
     def log(self, base: InputFloat = math.e) -> Self:
         """Return the logarithm of this value to *base*, the natural logarithm
         by default (as ``math.log``)."""
         self._assert_output("log")
-        return self._math.logarithm(self.socket, base).o.value  # ty: ignore[invalid-return-type]
+        return self._math.logarithm(self.socket, base).o.value  # ty: ignore[invalid-explicit-return]
 
     def floor(self) -> Self:
         """Round down to the nearest integer."""
         self._assert_output("floor")
-        return self._math.floor(self.socket).o.value  # ty: ignore[invalid-return-type]
+        return self._math.floor(self.socket).o.value  # ty: ignore[invalid-explicit-return]
 
     def ceil(self) -> Self:
         """Round up to the nearest integer."""
         self._assert_output("ceil")
-        return self._math.ceil(self.socket).o.value  # ty: ignore[invalid-return-type]
+        return self._math.ceil(self.socket).o.value  # ty: ignore[invalid-explicit-return]
 
     def truncate(self) -> Self:
         """The integer part of of the value, removing fractional digits"""
         self._assert_output("truncate")
-        return self._math.truncate(self.socket).o.value  # ty: ignore[invalid-return-type]
+        return self._math.truncate(self.socket).o.value  # ty: ignore[invalid-explicit-return]
 
     def fraction(self) -> Self:
         """The fractional part of the vlaue"""
         self._assert_output("fraction")
-        return self._math.fraction(self.socket).o.value  # ty: ignore[invalid-return-type]
+        return self._math.fraction(self.socket).o.value  # ty: ignore[invalid-explicit-return]
 
     def round(self) -> Self:
         """Round to the nearest integer."""
         self._assert_output("round")
-        return self._math.round(self.socket).o.value  # ty: ignore[invalid-return-type]
+        return self._math.round(self.socket).o.value  # ty: ignore[invalid-explicit-return]
 
     def ping_pong(self, value: InputFloat = 1.0) -> Self:
         """Input ping-pongs between 0 and *value*."""
         self._assert_output("ping_pong")
-        return self._math.ping_pong(self.socket, value).o.value  # ty: ignore[invalid-return-type]
+        return self._math.ping_pong(self.socket, value).o.value  # ty: ignore[invalid-explicit-return]
 
     def modulo(self, divisor: InputFloat) -> Self:
         """Floored modulo — remainder after dividing by *divisor*, always non-negative."""
         self._assert_output("modulo")
-        return self._math.floored_modulo(self.socket, divisor).o.value  # ty: ignore[invalid-return-type]
+        return self._math.floored_modulo(self.socket, divisor).o.value  # ty: ignore[invalid-explicit-return]
 
     def abs(self) -> Self:
         """Absolute value of the input"""
         self._assert_output("abs")
-        return self._math.absolute(self.socket).o.value  # ty: ignore[invalid-return-type]
+        return self._math.absolute(self.socket).o.value  # ty: ignore[invalid-explicit-return]
 
     def wrap(self, min: InputFloat = 0.0, max: InputFloat = 1.0) -> Self:
         """Wrap the value into the *[min, max]* range, repeating cyclically."""
         self._assert_output("wrap")
         # the wrap method has different order of arguments with max being first
         # compared to other nodes that are defined.
-        return self._math.wrap(self.socket, value_001=max, value_002=min).o.value  # ty: ignore[invalid-return-type]
+        return self._math.wrap(self.socket, value_001=max, value_002=min).o.value  # ty: ignore[invalid-explicit-return]
 
     def mul_add(self, multiplier: InputFloat = 0.5, addend: InputFloat = 0.5) -> Self:
         """Multiply and then add a value. More efficient as it is a single CPU instruction."""
         self._assert_output("mul_add")
-        return self._math.multiply_add(self.socket, multiplier, addend).o.value  # ty: ignore[invalid-return-type]
+        return self._math.multiply_add(self.socket, multiplier, addend).o.value  # ty: ignore[invalid-explicit-return]
 
     def to_radians(self) -> Self:
         """Convert degrees to radians."""
         self._assert_output("to_radians")
-        return self._math.to_radians(self.socket).o.value  # ty: ignore[invalid-return-type]
+        return self._math.to_radians(self.socket).o.value  # ty: ignore[invalid-explicit-return]
 
     def to_degrees(self) -> Self:
         """Convert radians to degrees."""
         self._assert_output("to_degrees")
-        return self._math.to_degrees(self.socket).o.value  # ty: ignore[invalid-return-type]
+        return self._math.to_degrees(self.socket).o.value  # ty: ignore[invalid-explicit-return]
 
     def sign(self) -> Self:
         "Return the sign of the FloatSocket, eithe `-1`, `0` or `1`."
         self._assert_output("sign")
-        return self._math.sign(self.socket).o.value  # ty: ignore[invalid-return-type]
+        return self._math.sign(self.socket).o.value  # ty: ignore[invalid-explicit-return]
 
     def negate(self) -> Self:
         "Negate the `FloatSocket` by multiplying the value by `-1`."
         self._assert_output("negate")
-        return self._math.multiply(self.socket, -1).o.value  # ty: ignore[invalid-return-type]
+        return self._math.multiply(self.socket, -1).o.value  # ty: ignore[invalid-explicit-return]
 
 
 class _IntegerMixin[FloatResult: (FloatSocket, FloatSocketGrid, FloatSocketList)](
@@ -2164,32 +2164,32 @@ class _IntegerMixin[FloatResult: (FloatSocket, FloatSocketGrid, FloatSocketList)
     def min(self, value: InputInteger) -> Self:
         """Create IntegerMath with operation 'Minimum'. The minimum from self and value"""
         self._assert_output("min")
-        return self._imath.minimum(self.socket, value).o.value  # ty: ignore[invalid-return-type]
+        return self._imath.minimum(self.socket, value).o.value  # ty: ignore[invalid-explicit-return]
 
     def max(self, value: InputInteger) -> Self:
         """Create IntegerMath with operation 'Maximum'. The maximum from self and value"""
         self._assert_output("max")
-        return self._imath.maximum(self.socket, value).o.value  # ty: ignore[invalid-return-type]
+        return self._imath.maximum(self.socket, value).o.value  # ty: ignore[invalid-explicit-return]
 
     def divide_round(self, divisor: InputInteger) -> Self:
         """Divide by *divisor*, rounding to the nearest integer."""
         self._assert_output("divide_round")
-        return self._imath.divide_round(self.socket, divisor).o.value  # ty: ignore[invalid-return-type]
+        return self._imath.divide_round(self.socket, divisor).o.value  # ty: ignore[invalid-explicit-return]
 
     def divide_ceiling(self, divisor: InputInteger) -> Self:
         """Divide by *divisor*, rounding up."""
         self._assert_output("divide_ceiling")
-        return self._imath.divide_ceiling(self.socket, divisor).o.value  # ty: ignore[invalid-return-type]
+        return self._imath.divide_ceiling(self.socket, divisor).o.value  # ty: ignore[invalid-explicit-return]
 
     def gcd(self, value: InputInteger) -> Self:
         """Greatest common divisor of self and *value*."""
         self._assert_output("gcd")
-        return self._imath.greatest_common_divisor(self.socket, value).o.value  # ty: ignore[invalid-return-type]
+        return self._imath.greatest_common_divisor(self.socket, value).o.value  # ty: ignore[invalid-explicit-return]
 
     def lcm(self, value: InputInteger) -> Self:
         """Least common multiple of self and *value*."""
         self._assert_output("lcm")
-        return self._imath.least_common_multiple(self.socket, value).o.value  # ty: ignore[invalid-return-type]
+        return self._imath.least_common_multiple(self.socket, value).o.value  # ty: ignore[invalid-explicit-return]
 
     def shift(self, amount: InputInteger) -> Self:
         """Shift the bits left by *amount*, or right when *amount* is negative.
@@ -2200,7 +2200,7 @@ class _IntegerMixin[FloatResult: (FloatSocket, FloatSocketGrid, FloatSocketList)
         self._assert_output("shift")
         from ..nodes.geometry import BitMath
 
-        return BitMath.shift(self.socket, amount).o.value  # ty: ignore[invalid-return-type]
+        return BitMath.shift(self.socket, amount).o.value  # ty: ignore[invalid-explicit-return]
 
     def rotate(self, amount: InputInteger) -> Self:
         """Rotate the 32 bits left by *amount*, or right when *amount* is negative;
@@ -2208,44 +2208,44 @@ class _IntegerMixin[FloatResult: (FloatSocket, FloatSocketGrid, FloatSocketList)
         self._assert_output("rotate")
         from ..nodes.geometry import BitMath
 
-        return BitMath.rotate(self.socket, amount).o.value  # ty: ignore[invalid-return-type]
+        return BitMath.rotate(self.socket, amount).o.value  # ty: ignore[invalid-explicit-return]
 
     def to_float(self) -> FloatResult:
         """Convert to a float with an Implicit Conversion node."""
         self._assert_output("to_float")
         from ..nodes.geometry import ImplicitConversion
 
-        return ImplicitConversion.float(self.socket).o.value  # ty: ignore[invalid-return-type]
+        return ImplicitConversion.float(self.socket).o.value  # ty: ignore[invalid-explicit-return]
 
     def modulo(self, divisor: InputInteger) -> Self:
         """Floored modulo — remainder after dividing by *divisor*, with the sign of *divisor*."""
         self._assert_output("modulo")
-        return self._imath.floored_modulo(self.socket, divisor).o.value  # ty: ignore[invalid-return-type]
+        return self._imath.floored_modulo(self.socket, divisor).o.value  # ty: ignore[invalid-explicit-return]
 
     def abs(self) -> Self:
         """Return the absolute value of the IntegerSocket."""
         self._assert_output("abs")
-        return self._imath.absolute(self.socket).o.value  # ty: ignore[invalid-return-type]
+        return self._imath.absolute(self.socket).o.value  # ty: ignore[invalid-explicit-return]
 
     def sign(self) -> Self:
         "Return the sign of the IntegerSocket, either `-1`, `0`, or `1`."
         self._assert_output("sign")
-        return self._imath.sign(self.socket).o.value  # ty: ignore[invalid-return-type]
+        return self._imath.sign(self.socket).o.value  # ty: ignore[invalid-explicit-return]
 
     def negate(self) -> Self:
         """Negate the IntegerSocket value. Positive becomes negative, negative becomes positive."""
         self._assert_output("negate")
-        return self._imath.negate(self.socket).o.value  # ty: ignore[invalid-return-type]
+        return self._imath.negate(self.socket).o.value  # ty: ignore[invalid-explicit-return]
 
     def mul_add(self, multiplier: InputInteger = 0, addend: InputInteger = 0) -> Self:
         "Multiply and then add a value. More efficient as it is a single CPU instruction."
         self._assert_output("mul_add")
-        return self._imath.multiply_add(self.socket, multiplier, addend).o.value  # ty: ignore[invalid-return-type]
+        return self._imath.multiply_add(self.socket, multiplier, addend).o.value  # ty: ignore[invalid-explicit-return]
 
     def power(self, exponent: InputInteger = 2) -> Self:
         """Raise this value to *exponent*."""
         self._assert_output("power")
-        return self._imath.power(self.socket, exponent).o.value  # ty: ignore[invalid-return-type]
+        return self._imath.power(self.socket, exponent).o.value  # ty: ignore[invalid-explicit-return]
 
     @staticmethod
     def _is_integer_socket(value: Any) -> bool:
@@ -2273,17 +2273,17 @@ class _IntegerMixin[FloatResult: (FloatSocket, FloatSocketGrid, FloatSocketList)
             if operation == "modulo":
                 operation = "floored_modulo"
             return getattr(IntegerMath, operation)(*values).o.value
-        return Socket._dispatch_math(cast("Socket", self), other, operation, reverse)  # ty: ignore[invalid-return-type]
+        return Socket._dispatch_math(cast("Socket", self), other, operation, reverse)  # ty: ignore[invalid-explicit-return]
 
     def _dispatch_unary(self, operation: str) -> Self | FloatResult:
         if self._is_geometry_tree:
             from ..nodes.geometry.converter import IntegerMath
 
             if operation == "negate":
-                return IntegerMath.negate(self.socket).o.value  # ty: ignore[invalid-return-type]
+                return IntegerMath.negate(self.socket).o.value  # ty: ignore[invalid-explicit-return]
             elif operation == "absolute":
-                return IntegerMath.absolute(self.socket).o.value  # ty: ignore[invalid-return-type]
-        return Socket._dispatch_unary(cast("Socket", self), operation)  # ty: ignore[invalid-return-type]
+                return IntegerMath.absolute(self.socket).o.value  # ty: ignore[invalid-explicit-return]
+        return Socket._dispatch_unary(cast("Socket", self), operation)  # ty: ignore[invalid-explicit-return]
 
     def _dispatch_floordiv(
         self, other: Any, reverse: bool = False
@@ -2292,8 +2292,8 @@ class _IntegerMixin[FloatResult: (FloatSocket, FloatSocketGrid, FloatSocketList)
             from ..nodes.geometry.converter import IntegerMath
 
             values = (self.socket, other) if not reverse else (other, self.socket)
-            return IntegerMath.divide_floor(*values).o.value  # ty: ignore[invalid-return-type]
-        return Socket._dispatch_floordiv(cast("Socket", self), other, reverse)  # ty: ignore[invalid-return-type]
+            return IntegerMath.divide_floor(*values).o.value  # ty: ignore[invalid-explicit-return]
+        return Socket._dispatch_floordiv(cast("Socket", self), other, reverse)  # ty: ignore[invalid-explicit-return]
 
     def _dispatch_compare(
         self, other: Any, operation: str
@@ -2342,17 +2342,17 @@ class _StringMixin[
     def starts_with(self, search: InputString) -> BooleanResult:
         "Create a MatchString[Starts With], return the result as a `BooleanSocket`."
         self._assert_output("starts_with")
-        return self._match(self.socket, "Starts With", search).o.result  # ty: ignore[invalid-return-type]
+        return self._match(self.socket, "Starts With", search).o.result  # ty: ignore[invalid-explicit-return]
 
     def ends_with(self, search: InputString) -> BooleanResult:
         "Create a MatchString[Ends With], return the result as a `BooleanSocket`."
         self._assert_output("ends_with")
-        return self._match(self.socket, "Ends With", search).o.result  # ty: ignore[invalid-return-type]
+        return self._match(self.socket, "Ends With", search).o.result  # ty: ignore[invalid-explicit-return]
 
     def contains(self, search: InputString) -> BooleanResult:
         "Create a MatchString[Contains], return the result as a `BooleanSocket`."
         self._assert_output("contains")
-        return self._match(self.socket, "Contains", search).o.result  # ty: ignore[invalid-return-type]
+        return self._match(self.socket, "Contains", search).o.result  # ty: ignore[invalid-explicit-return]
 
     def slice(
         self, position: InputInteger = 0, length: InputInteger = 0
@@ -2361,7 +2361,7 @@ class _StringMixin[
         self._assert_output("slice")
         from ..nodes.geometry import SliceString
 
-        return SliceString(self.socket, position, length).o.string  # ty: ignore[invalid-return-type]
+        return SliceString(self.socket, position, length).o.string  # ty: ignore[invalid-explicit-return]
 
     def format(
         self, items: Mapping[str, InputString | InputInteger | InputFloat]
@@ -2370,28 +2370,28 @@ class _StringMixin[
         self._assert_output("format")
         from ..nodes.geometry import FormatString
 
-        return FormatString(self.socket, items).o.string  # ty: ignore[invalid-return-type]
+        return FormatString(self.socket, items).o.string  # ty: ignore[invalid-explicit-return]
 
     def replace(self, find: InputString, replace: InputString) -> StringResult:
         "Replace every match of the string with the replacement string"
         self._assert_output("replace")
         from ..nodes.geometry import ReplaceString
 
-        return ReplaceString(self.socket, find, replace).o.string  # ty: ignore[invalid-return-type]
+        return ReplaceString(self.socket, find, replace).o.string  # ty: ignore[invalid-explicit-return]
 
     def reverse(self) -> StringResult:
         "Reverse the string."
         self._assert_output("reverse")
         from ..nodes.geometry import ReverseString
 
-        return ReverseString(self.socket).o.string  # ty: ignore[invalid-return-type]
+        return ReverseString(self.socket).o.string  # ty: ignore[invalid-explicit-return]
 
     def length(self) -> IntegerResult:
         "Compute the length of a string and return as `IntegerSocket`."
         self._assert_output("length")
         from ..nodes.geometry import StringLength
 
-        return StringLength(self.socket).o.length  # ty: ignore[invalid-return-type]
+        return StringLength(self.socket).o.length  # ty: ignore[invalid-explicit-return]
 
     def find(self, search: InputString) -> ResultStringFind[IntegerResult]:
         "Find where in a string a pattern occurs. Returns `(first_found, count)`."
@@ -2399,21 +2399,21 @@ class _StringMixin[
         from ..nodes.geometry import FindInString
 
         o = FindInString(self.socket, search).o
-        return ResultStringFind(o.first_found, o.count)  # ty: ignore[invalid-return-type]
+        return ResultStringFind(o.first_found, o.count)  # ty: ignore[invalid-explicit-return]
 
     def uppercase(self) -> StringResult:
         "Convert the string to uppercase and return as `StringSocket`."
         self._assert_output("uppercase")
         from ..nodes.geometry import SetStringCase
 
-        return SetStringCase(self.socket, case="Uppercase").o.string  # ty: ignore[invalid-return-type]
+        return SetStringCase(self.socket, case="Uppercase").o.string  # ty: ignore[invalid-explicit-return]
 
     def lowercase(self) -> StringResult:
         "Convert the string to lowercase and return as `StringSocket`."
         self._assert_output("lowercase")
         from ..nodes.geometry import SetStringCase
 
-        return SetStringCase(self.socket, case="Lowercase").o.string  # ty: ignore[invalid-return-type]
+        return SetStringCase(self.socket, case="Lowercase").o.string  # ty: ignore[invalid-explicit-return]
 
     def trim(
         self,
@@ -2432,7 +2432,7 @@ class _StringMixin[
             whitespace=whitespace,
             start=start,
             end=end,
-        ).o.string  # ty: ignore[invalid-return-type]
+        ).o.string  # ty: ignore[invalid-explicit-return]
 
 
 class _MatrixMixin[
@@ -2451,7 +2451,7 @@ class _MatrixMixin[
         self._assert_output("translation")
         from ..nodes.geometry.converter import SeparateTransform
 
-        return SeparateTransform._find_or_create_linked(self.socket).o.translation  # ty: ignore[invalid-return-type]
+        return SeparateTransform._find_or_create_linked(self.socket).o.translation  # ty: ignore[invalid-explicit-return]
 
     @property
     def rotation(self) -> RotationResult:
@@ -2459,7 +2459,7 @@ class _MatrixMixin[
         self._assert_output("rotation")
         from ..nodes.geometry.converter import SeparateTransform
 
-        return SeparateTransform._find_or_create_linked(self.socket).o.rotation  # ty: ignore[invalid-return-type]
+        return SeparateTransform._find_or_create_linked(self.socket).o.rotation  # ty: ignore[invalid-explicit-return]
 
     @property
     def scale(self) -> VectorResult:
@@ -2467,28 +2467,28 @@ class _MatrixMixin[
         self._assert_output("scale")
         from ..nodes.geometry.converter import SeparateTransform
 
-        return SeparateTransform._find_or_create_linked(self.socket).o.scale  # ty: ignore[invalid-return-type]
+        return SeparateTransform._find_or_create_linked(self.socket).o.scale  # ty: ignore[invalid-explicit-return]
 
     def determinant(self) -> FloatResult:
         """Compute the determinant of a matrix input and return as a `FloatSocket`."""
         self._assert_output("determinant")
         from ..nodes.geometry import MatrixDeterminant
 
-        return MatrixDeterminant._find_or_create_linked(self.socket).o.determinant  # ty: ignore[invalid-return-type]
+        return MatrixDeterminant._find_or_create_linked(self.socket).o.determinant  # ty: ignore[invalid-explicit-return]
 
     def invert(self) -> Self:
         """Invert the `MatrixSocet` and return a `MatrixSocket`."""
         self._assert_output("invert")
         from ..nodes.geometry import InvertMatrix
 
-        return InvertMatrix._find_or_create_linked(self.socket).o.matrix  # ty: ignore[invalid-return-type]
+        return InvertMatrix._find_or_create_linked(self.socket).o.matrix  # ty: ignore[invalid-explicit-return]
 
     def transpose(self) -> Self:
         """Transpose the `MatrixSocket` and return a `MatrixSocket`."""
         self._assert_output("transpose")
         from ..nodes.geometry import TransposeMatrix
 
-        return TransposeMatrix._find_or_create_linked(self.socket).o.matrix  # ty: ignore[invalid-return-type]
+        return TransposeMatrix._find_or_create_linked(self.socket).o.matrix  # ty: ignore[invalid-explicit-return]
 
     @property
     def T(self) -> Self:
@@ -2507,7 +2507,7 @@ class _MatrixMixin[
         from ..nodes.geometry import MatrixSVD
 
         o = MatrixSVD(self.socket).o
-        return ResultMatrixSVD(o.u, o.s, o.v)  # ty: ignore[invalid-return-type]
+        return ResultMatrixSVD(o.u, o.s, o.v)  # ty: ignore[invalid-explicit-return]
 
     @staticmethod
     def _cast_to_matrix(value) -> MatrixSocket:
@@ -2537,9 +2537,9 @@ class _MatrixMixin[
         socket = self._default_output_socket
 
         if socket.type == "MATRIX" and _output_socket_type(other) == "VECTOR":
-            return TransformPoint(other, socket).o.vector  # ty: ignore[invalid-return-type]
+            return TransformPoint(other, socket).o.vector  # ty: ignore[invalid-explicit-return]
 
-        return MultiplyMatrices(socket, other).o.matrix  # ty: ignore[invalid-return-type]
+        return MultiplyMatrices(socket, other).o.matrix  # ty: ignore[invalid-explicit-return]
 
     def __rmatmul__(self, other: Any) -> Self:
         from ..nodes.geometry.converter import MultiplyMatrices, TransformPoint
@@ -2548,9 +2548,9 @@ class _MatrixMixin[
         socket = self._default_output_socket
 
         if socket.type == "VECTOR" and _output_socket_type(other) == "MATRIX":
-            return TransformPoint(socket, other).o.vector  # ty: ignore[invalid-return-type]
+            return TransformPoint(socket, other).o.vector  # ty: ignore[invalid-explicit-return]
 
-        return MultiplyMatrices(other, socket).o.matrix  # ty: ignore[invalid-return-type]
+        return MultiplyMatrices(other, socket).o.matrix  # ty: ignore[invalid-explicit-return]
 
 
 # ---------------------------------------------------------------------------
@@ -2672,7 +2672,7 @@ class _ListMixin[T](Socket):
         from ..nodes.geometry.converter import GetListItem
 
         if isinstance(key, slice):
-            return self.list_slice(key.start, key.stop, key.step)  # ty: ignore[invalid-return-type]
+            return self.list_slice(key.start, key.stop, key.step)  # ty: ignore[invalid-explicit-return]
 
         return GetListItem(
             self.socket,
@@ -2708,7 +2708,7 @@ class _ToListMixin[T](BaseSocket):
         """Create a list of elements, evaluating this field `count` times based on the `Index` node."""
         from ..nodes.geometry import FieldToList
 
-        return FieldToList(count, {self.name: self}).o[0]  # ty: ignore[invalid-return-type]
+        return FieldToList(count, {self.name: self}).o[0]  # ty: ignore[invalid-explicit-return]
 
 
 class _FloatConvertDatatypeMixin[
@@ -2720,7 +2720,7 @@ class _FloatConvertDatatypeMixin[
         self._assert_output("to_string")
         from ..nodes.geometry import ValueToString
 
-        return ValueToString.float(self.socket, decimals).o.string  # ty: ignore[invalid-return-type]
+        return ValueToString.float(self.socket, decimals).o.string  # ty: ignore[invalid-explicit-return]
 
     def to_integer(
         self, rounding_mode: Literal["ROUND", "FLOOR", "CEILING", "TRUNCATE"] = "ROUND"
@@ -2729,7 +2729,7 @@ class _FloatConvertDatatypeMixin[
         self._assert_output("to_integer")
         from ..nodes.geometry import FloatToInteger
 
-        return FloatToInteger(self.socket, rounding_mode=rounding_mode).o.integer  # ty: ignore[invalid-return-type]
+        return FloatToInteger(self.socket, rounding_mode=rounding_mode).o.integer  # ty: ignore[invalid-explicit-return]
 
     # Python's round() and math.floor/ceil/trunc return integers, so these
     # convert with Float To Integer; .round()/.floor()/... keep a float.
@@ -2760,7 +2760,7 @@ class _IntegerConvertDatatypeMixin[StringResult: (StringSocket, StringSocketList
         self._assert_output("to_string")
         from ..nodes.geometry import ValueToString
 
-        return ValueToString.integer(self.socket, base, padding).o.string  # ty: ignore[invalid-return-type]
+        return ValueToString.integer(self.socket, base, padding).o.string  # ty: ignore[invalid-explicit-return]
 
 
 # ---------------------------------------------------------------------------

@@ -1215,7 +1215,7 @@ class CombineList[T, TList](_CombineListMixin, BaseNode):
         "FONT",
         "SOUND",
     ]:
-        return self.node.data_type  # ty: ignore[invalid-return-type]
+        return self.node.data_type  # ty: ignore[invalid-explicit-return]
 
     @data_type.setter
     def data_type(
@@ -1802,7 +1802,7 @@ class EvaluateAtIndex[T](BaseNode):
         "QUATERNION",
         "FLOAT4X4",
     ]:
-        return self.node.data_type  # ty: ignore[invalid-return-type]
+        return self.node.data_type  # ty: ignore[invalid-explicit-return]
 
     @data_type.setter
     def data_type(
@@ -1970,7 +1970,7 @@ class EvaluateOnDomain[T](BaseNode):
         "QUATERNION",
         "FLOAT4X4",
     ]:
-        return self.node.data_type  # ty: ignore[invalid-return-type]
+        return self.node.data_type  # ty: ignore[invalid-explicit-return]
 
     @data_type.setter
     def data_type(
@@ -2651,7 +2651,7 @@ class FilterList[T](BaseNode):
         "FONT",
         "SOUND",
     ]:
-        return self.node.socket_type  # ty: ignore[invalid-return-type]
+        return self.node.socket_type  # ty: ignore[invalid-explicit-return]
 
     @socket_type.setter
     def socket_type(
@@ -3546,7 +3546,7 @@ class GetBundleItem[T](BaseNode):
         "FONT",
         "SOUND",
     ]:
-        return self.node.socket_type  # ty: ignore[invalid-return-type]
+        return self.node.socket_type  # ty: ignore[invalid-explicit-return]
 
     @socket_type.setter
     def socket_type(
@@ -4163,7 +4163,7 @@ class GetListItem[T, TList](BaseNode):
         "FONT",
         "SOUND",
     ]:
-        return self.node.socket_type  # ty: ignore[invalid-return-type]
+        return self.node.socket_type  # ty: ignore[invalid-explicit-return]
 
     @socket_type.setter
     def socket_type(
@@ -4472,7 +4472,7 @@ class HashValue[T](BaseNode):
     def data_type(
         self,
     ) -> Literal["FLOAT", "INT", "VECTOR", "RGBA", "ROTATION", "MATRIX", "STRING"]:
-        return self.node.data_type  # ty: ignore[invalid-return-type]
+        return self.node.data_type  # ty: ignore[invalid-explicit-return]
 
     @data_type.setter
     def data_type(
@@ -4677,7 +4677,7 @@ class ImplicitConversion[T](BaseNode):
         "FONT",
         "SOUND",
     ]:
-        return self.node.data_type  # ty: ignore[invalid-return-type]
+        return self.node.data_type  # ty: ignore[invalid-explicit-return]
 
     @data_type.setter
     def data_type(
@@ -5345,7 +5345,7 @@ class ListLength[T](BaseNode):
         "FONT",
         "SOUND",
     ]:
-        return self.node.data_type  # ty: ignore[invalid-return-type]
+        return self.node.data_type  # ty: ignore[invalid-explicit-return]
 
     @data_type.setter
     def data_type(
@@ -7316,7 +7316,7 @@ class RandomValue[T](BaseNode):
 
     @property
     def data_type(self) -> Literal["FLOAT", "INT", "BOOLEAN", "FLOAT_VECTOR"]:
-        return self.node.data_type  # ty: ignore[invalid-return-type]
+        return self.node.data_type  # ty: ignore[invalid-explicit-return]
 
     @data_type.setter
     def data_type(
@@ -8825,7 +8825,7 @@ class SortList[T](BaseNode):
         "FONT",
         "SOUND",
     ]:
-        return self.node.socket_type  # ty: ignore[invalid-return-type]
+        return self.node.socket_type  # ty: ignore[invalid-explicit-return]
 
     @socket_type.setter
     def socket_type(
@@ -9600,7 +9600,7 @@ class StoreBundleItem[T](BaseNode):
         "FONT",
         "SOUND",
     ]:
-        return self.node.socket_type  # ty: ignore[invalid-return-type]
+        return self.node.socket_type  # ty: ignore[invalid-explicit-return]
 
     @socket_type.setter
     def socket_type(
@@ -10022,7 +10022,7 @@ class Switch[T](_SwitchMixin, BaseNode):
         "FONT",
         "SOUND",
     ]:
-        return self.node.input_type  # ty: ignore[invalid-return-type]
+        return self.node.input_type  # ty: ignore[invalid-explicit-return]
 
     @input_type.setter
     def input_type(

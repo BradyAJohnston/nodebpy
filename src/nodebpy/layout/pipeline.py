@@ -301,7 +301,7 @@ def _check_ordered(layout: Layout) -> None:
 def _check_y(layout: Layout) -> None:
     G = layout.G
     for v in G:
-        assert v.y is not None, f"{v!r} has no y"  # type: ignore[redundant-expr]
+        assert v.y is not None, f"{v!r} has no y"
     for col in G.columns:
         placed = [v for v in col if v in G]
         for above, below in pairwise(placed):
@@ -314,7 +314,7 @@ def _check_y(layout: Layout) -> None:
 def _check_x(layout: Layout) -> None:
     G = layout.G
     for v in G:
-        assert v.x is not None, f"{v!r} has no x"  # type: ignore[redundant-expr]
+        assert v.x is not None, f"{v!r} has no x"
     right = None
     for col in G.columns:
         placed = [v for v in col if v in G]

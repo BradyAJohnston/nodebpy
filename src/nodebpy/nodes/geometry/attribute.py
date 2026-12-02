@@ -144,7 +144,7 @@ class BlurAttribute[T](BaseNode):
 
     @property
     def data_type(self) -> Literal["FLOAT", "INT", "FLOAT_VECTOR", "FLOAT_COLOR"]:
-        return self.node.data_type  # ty: ignore[invalid-return-type]
+        return self.node.data_type  # ty: ignore[invalid-explicit-return]
 
     @data_type.setter
     def data_type(
@@ -232,7 +232,7 @@ class DomainSize(BaseNode):
     def component(
         self,
     ) -> Literal["MESH", "POINTCLOUD", "CURVE", "INSTANCES", "GREASEPENCIL"]:
-        return self.node.component  # ty: ignore[invalid-return-type]
+        return self.node.component  # ty: ignore[invalid-explicit-return]
 
     @component.setter
     def component(

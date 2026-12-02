@@ -291,7 +291,7 @@ class Image(BaseNode):
 
     @layer.setter
     def layer(self, value: str) -> None:
-        self.node.layer = value  # type: ignore
+        self.node.layer = value  # ty: ignore[invalid-assignment]
 
     @property
     def has_layers(self) -> bool:
@@ -303,7 +303,7 @@ class Image(BaseNode):
 
     @view.setter
     def view(self, value: str) -> None:
-        self.node.view = value  # type: ignore
+        self.node.view = value  # ty: ignore[invalid-assignment]
 
     @property
     def has_views(self) -> bool:
@@ -410,7 +410,7 @@ class Cryptomatte(BaseNode):
 
     @layer_name.setter
     def layer_name(self, value: str) -> None:
-        self.node.layer_name = value  # type: ignore
+        self.node.layer_name = value  # ty: ignore[invalid-assignment]
 
     @property
     def frame_duration(self) -> int:
@@ -458,7 +458,7 @@ class Cryptomatte(BaseNode):
 
     @layer.setter
     def layer(self, value: str) -> None:
-        self.node.layer = value  # type: ignore
+        self.node.layer = value  # ty: ignore[invalid-assignment]
 
     @property
     def has_layers(self) -> bool:
@@ -470,7 +470,7 @@ class Cryptomatte(BaseNode):
 
     @view.setter
     def view(self, value: str) -> None:
-        self.node.view = value  # type: ignore
+        self.node.view = value  # ty: ignore[invalid-assignment]
 
     @property
     def has_views(self) -> bool:
@@ -561,7 +561,7 @@ class ConvertColorspace(BaseNode):
     def from_color_space(
         self,
     ) -> _ColorSpaces:
-        return self.node.from_color_space  # ty: ignore[invalid-return-type]
+        return self.node.from_color_space  # ty: ignore[invalid-explicit-return]
 
     @from_color_space.setter
     def from_color_space(
@@ -574,7 +574,7 @@ class ConvertColorspace(BaseNode):
     def to_color_space(
         self,
     ) -> _ColorSpaces:
-        return self.node.to_color_space  # ty: ignore[invalid-return-type]
+        return self.node.to_color_space  # ty: ignore[invalid-explicit-return]
 
     @to_color_space.setter
     def to_color_space(

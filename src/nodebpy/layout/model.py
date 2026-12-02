@@ -116,7 +116,7 @@ class Node:
         self.node = node
         self.cluster = cluster
         self.type = type
-        self.rank = rank  # type: ignore
+        self.rank = rank  # ty: ignore[invalid-assignment]
 
         if type == Kind.DUMMY or (node is not None and node.is_reroute()):
             self.is_reroute = True
@@ -132,17 +132,17 @@ class Node:
             self.width = 0
             self.height = 0
 
-        self.po_num = None  # type: ignore
-        self.lowest_po_num = None  # type: ignore
+        self.po_num = None  # ty: ignore[invalid-assignment]
+        self.lowest_po_num = None  # ty: ignore[invalid-assignment]
         self.is_fill_dummy = False
         self.priority = 0
         self.is_flow = False
 
-        self.col = None  # type: ignore
-        self.col_index = None  # type: ignore
+        self.col = None  # ty: ignore[invalid-assignment]
+        self.col_index = None  # ty: ignore[invalid-assignment]
         self.cr = CrossingReduction()
 
-        self.x = None  # type: ignore
+        self.x = None  # ty: ignore[invalid-assignment]
         self.bk_reset()
         self._serial = next(_serials)
 
@@ -161,7 +161,7 @@ class Node:
         self.sink = self
         self.shift = inf
 
-        self.y = None  # type: ignore
+        self.y = None  # ty: ignore[invalid-assignment]
 
 
 class _RealNode(Node):
