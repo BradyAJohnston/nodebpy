@@ -415,7 +415,7 @@ class EnableOutput[T](BaseNode):
         "FONT",
         "SOUND",
     ]:
-        return self.node.data_type  # ty: ignore[invalid-return-type]
+        return self.node.data_type  # ty: ignore[invalid-explicit-return]
 
     @data_type.setter
     def data_type(

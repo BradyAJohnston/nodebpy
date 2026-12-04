@@ -112,7 +112,7 @@ class BaseZoneInput(BaseZone, ABC):
         | bpy.types.GeometryNodeRepeatOutput
         | bpy.types.GeometryNodeForeachGeometryElementOutput
     ):
-        return self.node.paired_output  # type: ignore
+        return self.node.paired_output  # ty: ignore[invalid-explicit-return]
 
 
 class BaseZoneOutput(BaseZone, ABC):

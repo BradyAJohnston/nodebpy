@@ -659,7 +659,7 @@ class StoreNamedAttribute[T: BaseSocket](BaseNode):
     def data_type(
         self,
     ) -> _NamedAttributeDataTypes:
-        return self.node.data_type  # ty: ignore[invalid-return-type]
+        return self.node.data_type  # ty: ignore[invalid-explicit-return]
 
     @data_type.setter
     def data_type(
@@ -1385,7 +1385,7 @@ class _IndexSwitchBase[T: BaseSocket](_UnnamedItemsMixin, BaseNode):
     @property
     def data_type(self) -> SOCKET_TYPES:
         """Input socket: Data Type"""
-        return self.node.data_type  # ty: ignore[invalid-return-type]
+        return self.node.data_type  # ty: ignore[invalid-explicit-return]
 
     @data_type.setter
     def data_type(self, value: SOCKET_TYPES) -> None:
@@ -1686,7 +1686,7 @@ class _MenuSwitchBase[T: BaseSocket](ItemsMixin, BaseNode):
     @property
     def data_type(self) -> SOCKET_TYPES:
         """Input socket: Data Type"""
-        return self.node.data_type  # type: ignore
+        return self.node.data_type  # ty: ignore[invalid-explicit-return]
 
     @data_type.setter
     def data_type(self, value: SOCKET_TYPES) -> None:
@@ -2058,7 +2058,7 @@ class FieldToGrid[T: BaseSocket](ItemsMixin, BaseNode):
     def data_type(
         self,
     ) -> _GridDataTypes:
-        return self.node.data_type  # type: ignore
+        return self.node.data_type  # ty: ignore[invalid-explicit-return]
 
     @data_type.setter
     def data_type(
@@ -2492,14 +2492,14 @@ class Compare[T: BaseSocket](BaseNode):
         """Boolean result of the comparison."""
 
     @property
-    def i(self) -> "_Inputs":  # type: ignore[override]
+    def i(self) -> "_Inputs":
         accessor = Compare._Inputs(self.node.inputs, "input")
         accessor._bpy_node = self.node
         return accessor
 
     if TYPE_CHECKING:
 
-        @property  # type: ignore[override]
+        @property
         def i(self) -> "_Inputs[T]": ...
 
         @property
@@ -2535,7 +2535,7 @@ class Compare[T: BaseSocket](BaseNode):
     def data_type(
         self,
     ) -> _CompareDataTypes:
-        return self.node.data_type  # type: ignore
+        return self.node.data_type  # ty: ignore[invalid-explicit-return]
 
     @data_type.setter
     def data_type(
@@ -2676,7 +2676,7 @@ class AttributeStatistic[T: BaseSocket](BaseNode):
         "FLOAT",
         "FLOAT_VECTOR",
     ]:
-        return self.node.data_type  # ty: ignore[invalid-return-type]
+        return self.node.data_type  # ty: ignore[invalid-explicit-return]
 
     @data_type.setter
     def data_type(
@@ -3117,7 +3117,7 @@ class SampleCurve[T: BaseSocket](BaseNode):
     def data_type(
         self,
     ) -> _SampleCurveDataTypes:
-        return self.node.data_type  # ty: ignore[invalid-return-type]
+        return self.node.data_type  # ty: ignore[invalid-explicit-return]
 
     @data_type.setter
     def data_type(
@@ -3349,7 +3349,7 @@ class SampleIndex[T: BaseSocket](BaseNode):
     def data_type(
         self,
     ) -> _SampleCurveDataTypes:
-        return self.node.data_type  # ty: ignore[invalid-return-type]
+        return self.node.data_type  # ty: ignore[invalid-explicit-return]
 
     @data_type.setter
     def data_type(

@@ -113,7 +113,7 @@ def get_tree(state: LayoutState) -> LayoutGraph[Node]:
     :class:`~.model.Cluster` for every frame and one for the tree itself,
     and a link for every indexed link between two of those nodes."""
     parents = {
-        n.parent: Cluster(n.parent, None)  # type: ignore
+        n.parent: Cluster(n.parent, None)  # ty: ignore[invalid-argument-type]
         for n in state.tree.nodes
     }
     for c in parents.values():

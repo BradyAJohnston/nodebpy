@@ -5028,7 +5028,7 @@ class Raycast[T](BaseNode):
         "QUATERNION",
         "FLOAT4X4",
     ]:
-        return self.node.data_type  # ty: ignore[invalid-return-type]
+        return self.node.data_type  # ty: ignore[invalid-explicit-return]
 
     @data_type.setter
     def data_type(
@@ -5844,7 +5844,7 @@ class SampleNearestSurface[T](BaseNode):
         "QUATERNION",
         "FLOAT4X4",
     ]:
-        return self.node.data_type  # ty: ignore[invalid-return-type]
+        return self.node.data_type  # ty: ignore[invalid-explicit-return]
 
     @data_type.setter
     def data_type(
@@ -6077,7 +6077,7 @@ class SampleUVSurface[T](BaseNode):
         "QUATERNION",
         "FLOAT4X4",
     ]:
-        return self.node.data_type  # ty: ignore[invalid-return-type]
+        return self.node.data_type  # ty: ignore[invalid-explicit-return]
 
     @data_type.setter
     def data_type(

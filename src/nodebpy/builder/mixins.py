@@ -187,10 +187,10 @@ class OperatorMixin:
     def __ge__(self, other: Any) -> FloatSocket | BooleanSocket:
         return self._apply_compare_operation(other, "greater_equal")
 
-    def __eq__(self, other: object) -> FloatSocket | BooleanSocket:  # type: ignore
+    def __eq__(self, other: object) -> FloatSocket | BooleanSocket:  # ty: ignore[incompatible-method-override]
         return self._apply_compare_operation(other, "equal")
 
-    def __ne__(self, other: object) -> FloatSocket | BooleanSocket:  # type: ignore
+    def __ne__(self, other: object) -> FloatSocket | BooleanSocket:  # ty: ignore[incompatible-method-override]
         return self._apply_compare_operation(other, "not_equal")
 
     def _apply_boolean_operation(
@@ -271,7 +271,7 @@ class LinkingMixin:
         if isinstance(node, NodeSocket):
             return node
         elif hasattr(node, "_default_output_socket"):
-            return node._default_output_socket  # type: ignore[union-attr]
+            return node._default_output_socket
         else:
             raise TypeError(f"Unsupported type: {type(node)}")
 
@@ -282,7 +282,7 @@ class LinkingMixin:
         if isinstance(node, NodeSocket):
             return node
         elif hasattr(node, "_default_input_socket"):
-            return node._default_input_socket  # type: ignore[union-attr]
+            return node._default_input_socket
         else:
             raise TypeError(f"Unsupported type: {type(node)}")
 

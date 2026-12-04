@@ -290,9 +290,9 @@ class BaseNode(_NodeLike, OperatorMixin, LinkingMixin):
             # (1, 1, height): the sockets are combined into a node and linked
             link_combined(self.tree, input, value)
         elif stype == "VECTOR" and isinstance(value, (int, float)):
-            input.default_value = [value] * len(input.default_value)  # type: ignore
+            input.default_value = [value] * len(input.default_value)  # ty: ignore[invalid-argument-type, invalid-assignment]
         elif stype == "INT" and isinstance(value, float):
-            input.default_value = int(value)  # type: ignore
+            input.default_value = int(value)  # ty: ignore[invalid-assignment]
         elif stype == "MENU":
             removed_in, legacy = self._legacy_menu_values.get(input.identifier, (0, {}))
             if value in legacy:
@@ -304,7 +304,7 @@ class BaseNode(_NodeLike, OperatorMixin, LinkingMixin):
                 )
                 value = legacy[value]
             try:
-                input.default_value = value  # type: ignore
+                input.default_value = value  # ty: ignore[invalid-assignment]
             except TypeError:
                 # A menu socket's enum items arrive by link propagation from
                 # the Menu Switch that defines them, which may not have run
@@ -317,7 +317,7 @@ class BaseNode(_NodeLike, OperatorMixin, LinkingMixin):
                     _MenuDefault(cast("bpy.types.NodeSocketMenu", input), value)
                 )
         else:
-            input.default_value = value  # type: ignore
+            input.default_value = value  # ty: ignore[invalid-assignment]
 
     def _establish_links(self, **kwargs: InputAny):
         for name, value in kwargs.items():
@@ -524,7 +524,7 @@ class DynamicInputsMixin(ABC):
         target: BaseNode | Socket | NodeSocket | EllipsisType | LinkingMixin,
     ) -> tuple[NodeSocket, NodeSocket]:
         try:
-            return super()._find_best_socket_pair(source, target)  # type: ignore
+            return super()._find_best_socket_pair(source, target)  # ty: ignore[missing-attribute]
         except SocketError:
             dyn = cast("_DynamicTarget", target)
             target_name, source_socket = next(iter(dyn._add_inputs(source).items()))

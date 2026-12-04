@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import builtins
 import warnings
 from collections import Counter
 from collections.abc import Collection, Generator
@@ -454,11 +455,11 @@ class SocketContext[StructureT: str = Any]:
     def float(
         self,
         name: str = "Value",
-        default_value: float = 0.0,  # ty: ignore[invalid-type-form]
+        default_value: builtins.float = 0.0,
         description: str = "",
         *,
-        min_value: float | None = None,  # ty: ignore[invalid-type-form]
-        max_value: float | None = None,  # ty: ignore[invalid-type-form]
+        min_value: builtins.float | None = None,
+        max_value: builtins.float | None = None,
         optional_label: bool = False,
         hide_value: bool = False,
         hide_in_modifier: bool = False,
@@ -558,15 +559,15 @@ class SocketContext[StructureT: str = Any]:
     def vector(
         self,
         name: str = "Vector",
-        default_value: tuple[float, float]  # ty: ignore[invalid-type-form]
-        | tuple[float, float, float]  # ty: ignore[invalid-type-form]
-        | tuple[float, float, float, float]  # ty: ignore[invalid-type-form]
+        default_value: tuple[builtins.float, builtins.float]
+        | tuple[builtins.float, builtins.float, builtins.float]
+        | tuple[builtins.float, builtins.float, builtins.float, builtins.float]
         | None = None,
         description: str = "",
         *,
         dimensions: Literal[2, 3, 4] = 3,
-        min_value: float | None = None,  # ty: ignore[invalid-type-form]
-        max_value: float | None = None,  # ty: ignore[invalid-type-form]
+        min_value: builtins.float | None = None,
+        max_value: builtins.float | None = None,
         optional_label: bool = False,
         hide_value: bool = False,
         hide_in_modifier: bool = False,
@@ -606,7 +607,9 @@ class SocketContext[StructureT: str = Any]:
     def color(
         self,
         name: str = "Color",
-        default_value: tuple[float, float, float, float] = (1.0, 1.0, 1.0, 1.0),  # ty: ignore[invalid-type-form]
+        default_value: tuple[
+            builtins.float, builtins.float, builtins.float, builtins.float
+        ] = (1.0, 1.0, 1.0, 1.0),
         description: str = "",
         *,
         optional_label: bool = False,
@@ -1073,11 +1076,11 @@ class _GridShapes[FloatT, IntegerT, BooleanT, VectorT]:
     def float(
         self,
         name: str = "Value",
-        default_value: float = 0.0,  # ty: ignore[invalid-type-form]
+        default_value: builtins.float = 0.0,
         description: str = "",
         *,
-        min_value: float | None = None,  # ty: ignore[invalid-type-form]
-        max_value: float | None = None,  # ty: ignore[invalid-type-form]
+        min_value: builtins.float | None = None,
+        max_value: builtins.float | None = None,
         optional_label: bool = False,
         hide_value: bool = False,
         hide_in_modifier: bool = False,
@@ -1128,15 +1131,15 @@ class _GridShapes[FloatT, IntegerT, BooleanT, VectorT]:
     def vector(
         self,
         name: str = "Vector",
-        default_value: tuple[float, float]  # ty: ignore[invalid-type-form]
-        | tuple[float, float, float]  # ty: ignore[invalid-type-form]
-        | tuple[float, float, float, float]  # ty: ignore[invalid-type-form]
+        default_value: tuple[builtins.float, builtins.float]
+        | tuple[builtins.float, builtins.float, builtins.float]
+        | tuple[builtins.float, builtins.float, builtins.float, builtins.float]
         | None = None,
         description: str = "",
         *,
         dimensions: Literal[2, 3, 4] = 3,
-        min_value: float | None = None,  # ty: ignore[invalid-type-form]
-        max_value: float | None = None,  # ty: ignore[invalid-type-form]
+        min_value: builtins.float | None = None,
+        max_value: builtins.float | None = None,
         optional_label: bool = False,
         hide_value: bool = False,
         hide_in_modifier: bool = False,
@@ -1779,7 +1782,7 @@ class TreeBuilder[TreeT: NodeTree]:
             else:
                 self.tree = bpy.data.node_groups.new(tree, tree_type)  # ty: ignore[invalid-assignment]
         else:
-            self.tree = tree  # type: ignore
+            self.tree = tree  # ty: ignore[invalid-assignment]
         self._preserved_inputs: AbstractContextManager[None] | None = None
         self._kept_edits: _keep.Edits | None = None
         if keep_edits is None:
@@ -2550,9 +2553,9 @@ class TreeBuilder[TreeT: NodeTree]:
                 return self.link(socket1.source, socket2)
         # Unwrap Socket wrappers to raw NodeSocket
         if not isinstance(socket1, NodeSocket):
-            socket1 = socket1.socket  # type: ignore[attr-defined]
+            socket1 = socket1.socket
         if not isinstance(socket2, NodeSocket):
-            socket2 = socket2.socket  # type: ignore[attr-defined]
+            socket2 = socket2.socket
 
         is_reroute = (
             getattr(socket1.node, "bl_idname", None) == "NodeReroute"
